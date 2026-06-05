@@ -4,6 +4,8 @@ This repository contains the code implementation for the ESWC 2026 paper **"SQA:
 
 > **Note**: Due to the complexity and long development timeline of this project, the code is still under active reorganization. If you encounter issues, please open a GitHub issue.
 
+You may download the data folder in Google Drive：https://drive.google.com/file/d/1xnF1W7q05sglsWl6ddvBbBJyJgso4Cyg/view?usp=drive_link.
+
 ## Table of Contents
 
 - [Overview](#overview)
