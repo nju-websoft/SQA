@@ -6,6 +6,9 @@
 由于该项目代码比较复杂而且时间跨度较长，目前仍在进一步整理过程中。如果发现问题，欢迎留言。
 
 
+
+你可以在Google Drive：https://drive.google.com/file/d/1xnF1W7q05sglsWl6ddvBbBJyJgso4Cyg/view?usp=drive_link 下载data（对应项目中的data文件夹）。
+
 ## 目录
 
 - [项目概述](#项目概述)
