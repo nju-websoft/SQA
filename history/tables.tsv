@@ -1,0 +1,170 @@
+version	page	table	group	metric	reported	reaggregated	archive_summary	field	rule	stored_n	denominator	file	redacted_rows	status
+2024-06	6	1	cwq/dev	original	3519		3519		count					count_only
+2024-06	6	1	cwq/dev	simulated	2614		2614		count					count_only
+2024-06	6	1	cwq/test	original	3531		3531		count					count_only
+2024-06	6	1	cwq/train	original	27639		27639		count					count_only
+2024-06	6	1	cwq/train	simulated	20065		20065		count					count_only
+2024-06	6	1	grailqa/dev	original	6763		6763		count					count_only
+2024-06	6	1	grailqa/dev	simulated	5550		5550		count					count_only
+2024-06	6	1	grailqa/test	original	13231		13231		count					count_only
+2024-06	6	1	grailqa/train	original	44337		44337		count					count_only
+2024-06	6	1	grailqa/train	simulated	35740		35740		count					count_only
+2024-06	6	1	webqsp/test	original	1639		1639		count					count_only
+2024-06	6	1	webqsp/train	original	3098		3098		count					count_only
+2024-06	6	1	webqsp/train	simulated	2835		2835		count					count_only
+2024-06	7	2	cwq/GMT-KBQA/QuAD	KBQA F1 %	64.0	64.0402615402	64.04026154019962	f1	success_sum_pct	3152	3531	data/kbqa/jun24/cwq/GMT-KBQA/QuAD.jsonl.gz	0	row_match
+2024-06	7	2	grailqa/Pangu/QuAD	KBQA F1 %	63.1		63.11115138771686	f1	screenshot			data/kbqa/jun24/grailqa/Pangu/QuAD.jsonl.gz	0	summary_only
+2024-06	7	2	webqsp/Pangu/QuAD/oracle	KBQA F1 %	75.9	75.8865085498		f1	pct	1639	1639	data/kbqa/jun24/webqsp/Pangu/QuAD/oracle.jsonl.gz	0	derived_match
+2024-06	8	3	cwq/LSQ-A	ATED	0.732	0.731737377416		ted	mean	1000	1000	data/automatic/jun24/cwq/LSQ-A.jsonl.gz	141	row_match
+2024-06	8	3	cwq/LSQ-A	TED=0 %	0.0	0		ted	zero_pct	1000	1000	data/automatic/jun24/cwq/LSQ-A.jsonl.gz	141	row_match
+2024-06	8	3	cwq/LSQ-A	Suite F1 %	6.4	6.37373639889		suite_f1	pct	1000	1000	data/automatic/jun24/cwq/LSQ-A.jsonl.gz	141	row_match
+2024-06	8	3	cwq/QGG	ATED	0.432	0.43179627606		ted	mean	1000	1000	data/automatic/jun24/cwq/QGG.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QGG	TED=0 %	11.8	11.8		ted	zero_pct	1000	1000	data/automatic/jun24/cwq/QGG.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QGG	Suite F1 %	34.0	34.0209980012		suite_f1	pct	1000	1000	data/automatic/jun24/cwq/QGG.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QGG-A	ATED	0.569	0.568778011693		ted	mean	1000	1000	data/automatic/jun24/cwq/QGG-A.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QGG-A	TED=0 %	1.0	1		ted	zero_pct	1000	1000	data/automatic/jun24/cwq/QGG-A.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QGG-A	Suite F1 %	24.4	24.3977487161		suite_f1	pct	1000	1000	data/automatic/jun24/cwq/QGG-A.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QuAD	ATED	0.380	0.380234202935		ted	mean	1000	1000	data/automatic/jun24/cwq/QuAD.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QuAD	TED=0 %	35.0	35		ted	zero_pct	1000	1000	data/automatic/jun24/cwq/QuAD.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QuAD	Suite F1 %	63.7	63.6830506586		suite_f1	pct	1000	1000	data/automatic/jun24/cwq/QuAD.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QuAD w/ linking	ATED	0.543	0.542717483538		ted	mean	1000	1000	data/automatic/jun24/cwq/QuAD_linked.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QuAD w/ linking	TED=0 %	16.1	16.1		ted	zero_pct	1000	1000	data/automatic/jun24/cwq/QuAD_linked.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QuAD w/ linking	Suite F1 %	40.5	40.5277750031		suite_f1	pct	1000	1000	data/automatic/jun24/cwq/QuAD_linked.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QueryAgent	ATED	0.528	0.528113283575		ted	mean	1000	1000	data/automatic/jun24/cwq/QueryAgent.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QueryAgent	TED=0 %	10.6	10.6		ted	zero_pct	1000	1000	data/automatic/jun24/cwq/QueryAgent.jsonl.gz	0	row_match
+2024-06	8	3	cwq/QueryAgent	Suite F1 %	32.6	32.6187502921		suite_f1	pct	1000	1000	data/automatic/jun24/cwq/QueryAgent.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/KB-BINDER	ATED	0.407	0.407258597374		ted	mean	1000	1000	data/automatic/jun24/grailqa/KB-BINDER.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/KB-BINDER	TED=0 %	40.6	40.6		ted	zero_pct	1000	1000	data/automatic/jun24/grailqa/KB-BINDER.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/KB-BINDER	Suite F1 %	44.0	44.039537779		suite_f1	pct	1000	1000	data/automatic/jun24/grailqa/KB-BINDER.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/LSQ-A	ATED	0.438	0.437732545609		ted	mean	1000	1000	data/automatic/jun24/grailqa/LSQ-A.jsonl.gz	103	row_match
+2024-06	8	3	grailqa/LSQ-A	TED=0 %	16.1	16.1		ted	zero_pct	1000	1000	data/automatic/jun24/grailqa/LSQ-A.jsonl.gz	103	row_match
+2024-06	8	3	grailqa/LSQ-A	Suite F1 %	16.0	16.0242536852		suite_f1	pct	1000	1000	data/automatic/jun24/grailqa/LSQ-A.jsonl.gz	103	row_match
+2024-06	8	3	grailqa/QGG-A	ATED	0.326	0.325764720045		ted	mean	1000	1000	data/automatic/jun24/grailqa/QGG-A.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/QGG-A	TED=0 %	52.6	52.6		ted	zero_pct	1000	1000	data/automatic/jun24/grailqa/QGG-A.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/QGG-A	Suite F1 %	56.4	56.3589273294		suite_f1	pct	1000	1000	data/automatic/jun24/grailqa/QGG-A.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/QuAD	ATED	0.166	0.166198537395		ted	mean	1000	1000	data/automatic/jun24/grailqa/QuAD.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/QuAD	TED=0 %	72.7	72.7		ted	zero_pct	1000	1000	data/automatic/jun24/grailqa/QuAD.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/QuAD	Suite F1 %	75.5	75.4668125937		suite_f1	pct	1000	1000	data/automatic/jun24/grailqa/QuAD.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/QuAD w/ linking	ATED	0.382	0.382252520229		ted	mean	1000	1000	data/automatic/jun24/grailqa/QuAD_linked.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/QuAD w/ linking	TED=0 %	52.9	52.9		ted	zero_pct	1000	1000	data/automatic/jun24/grailqa/QuAD_linked.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/QuAD w/ linking	Suite F1 %	55.5	55.5490769896		suite_f1	pct	1000	1000	data/automatic/jun24/grailqa/QuAD_linked.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/QueryAgent	ATED	0.275	0.274983565661		ted	mean	999	1000	data/automatic/jun24/grailqa/QueryAgent.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/QueryAgent	TED=0 %	51.4	51.4		ted	zero_pct	999	1000	data/automatic/jun24/grailqa/QueryAgent.jsonl.gz	0	row_match
+2024-06	8	3	grailqa/QueryAgent	Suite F1 %	53.7	53.6679690427		suite_f1	pct	999	1000	data/automatic/jun24/grailqa/QueryAgent.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/KB-BINDER	ATED	0.457	0.456652696688		ted	mean	1000	1000	data/automatic/jun24/webqsp/KB-BINDER.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/KB-BINDER	TED=0 %	32.1	32.1		ted	zero_pct	1000	1000	data/automatic/jun24/webqsp/KB-BINDER.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/KB-BINDER	Suite F1 %	36.8	36.8294363317		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/KB-BINDER.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/LSQ-A	ATED	0.422	0.421671628706		ted	mean	1000	1000	data/automatic/jun24/webqsp/LSQ-A.jsonl.gz	91	row_match
+2024-06	8	3	webqsp/LSQ-A	TED=0 %	23.3	23.3		ted	zero_pct	1000	1000	data/automatic/jun24/webqsp/LSQ-A.jsonl.gz	91	row_match
+2024-06	8	3	webqsp/LSQ-A	Suite F1 %	25.5	25.5368607006		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/LSQ-A.jsonl.gz	91	row_match
+2024-06	8	3	webqsp/QGG	ATED	0.186	0.185519494705		ted	mean	1000	1000	data/automatic/jun24/webqsp/QGG.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QGG	TED=0 %	59.1	59.1		ted	zero_pct	1000	1000	data/automatic/jun24/webqsp/QGG.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QGG	Suite F1 %	71.1	71.0983523662		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/QGG.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QGG-A	ATED	0.186	0.186379711021		ted	mean	1000	1000	data/automatic/jun24/webqsp/QGG-A.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QGG-A	TED=0 %	64.4	64.4		ted	zero_pct	1000	1000	data/automatic/jun24/webqsp/QGG-A.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QGG-A	Suite F1 %	76.4	76.4409661053		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/QGG-A.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QuAD	ATED	0.165	0.164531919008		ted	mean	1000	1000	data/automatic/jun24/webqsp/QuAD.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QuAD	TED=0 %	67.9	67.9		ted	zero_pct	1000	1000	data/automatic/jun24/webqsp/QuAD.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QuAD	Suite F1 %	83.1	83.0771139983		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/QuAD.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QuAD w/ linking	ATED	0.208	0.207645224105		ted	mean	1000	1000	data/automatic/jun24/webqsp/QuAD_linked.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QuAD w/ linking	TED=0 %	62.6	62.6		ted	zero_pct	1000	1000	data/automatic/jun24/webqsp/QuAD_linked.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QuAD w/ linking	Suite F1 %	77.7	77.6896374517		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/QuAD_linked.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QueryAgent	ATED	0.248	0.247545505846		ted	mean	1000	1000	data/automatic/jun24/webqsp/QueryAgent.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QueryAgent	TED=0 %	49.9	49.9		ted	zero_pct	1000	1000	data/automatic/jun24/webqsp/QueryAgent.jsonl.gz	0	row_match
+2024-06	8	3	webqsp/QueryAgent	Suite F1 %	66.7	66.6890322319		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/QueryAgent.jsonl.gz	0	row_match
+2024-06	8	4	cwq/GMT-KBQA/QuAD	KBQA F1 %	64.0	64.0402615402	64.04026154019962	f1	success_sum_pct	3152	3531	data/kbqa/jun24/cwq/GMT-KBQA/QuAD.jsonl.gz	0	row_match
+2024-06	8	4	cwq/GMT-KBQA/QuAD-qd	KBQA F1 %	39.1	39.1407124039	39.14071240393401	f1	success_sum_pct	3008	3531	data/kbqa/jun24/cwq/GMT-KBQA/QuAD-qd.jsonl.gz	0	row_match
+2024-06	8	4	cwq/QuAD	ATED	0.380	0.380234202935		ted	mean	1000	1000	data/automatic/jun24/cwq/QuAD.jsonl.gz	0	row_match
+2024-06	8	4	cwq/QuAD	Suite F1 %	63.7	63.6830506586		suite_f1	pct	1000	1000	data/automatic/jun24/cwq/QuAD.jsonl.gz	0	row_match
+2024-06	8	4	cwq/QuAD-qd	ATED	0.599	0.599043595012		ted	mean	1000	1000	data/automatic/jun24/cwq/QuAD-qd.jsonl.gz	0	row_match
+2024-06	8	4	cwq/QuAD-qd	Suite F1 %	43.3	43.3278997761		suite_f1	pct	1000	1000	data/automatic/jun24/cwq/QuAD-qd.jsonl.gz	0	row_match
+2024-06	8	4	grailqa/Pangu/QuAD	KBQA F1 %	63.1		63.11115138771686	f1	screenshot			data/kbqa/jun24/grailqa/Pangu/QuAD.jsonl.gz	0	summary_only
+2024-06	8	4	grailqa/Pangu/QuAD-qd	KBQA F1 %	54.2		54.22270759224571	f1	screenshot			data/kbqa/jun24/grailqa/Pangu/QuAD-qd.jsonl.gz	0	summary_only
+2024-06	8	4	grailqa/QuAD	ATED	0.166	0.166198537395		ted	mean	1000	1000	data/automatic/jun24/grailqa/QuAD.jsonl.gz	0	row_match
+2024-06	8	4	grailqa/QuAD	Suite F1 %	75.5	75.4668125937		suite_f1	pct	1000	1000	data/automatic/jun24/grailqa/QuAD.jsonl.gz	0	row_match
+2024-06	8	4	grailqa/QuAD-qd	ATED	0.218	0.218012325454		ted	mean	1000	1000	data/automatic/jun24/grailqa/QuAD-qd.jsonl.gz	0	row_match
+2024-06	8	4	grailqa/QuAD-qd	Suite F1 %	70.3	70.2715117402		suite_f1	pct	1000	1000	data/automatic/jun24/grailqa/QuAD-qd.jsonl.gz	0	row_match
+2024-06	8	4	webqsp/Pangu/QuAD-qd/linked	KBQA F1 %	70.6	70.5899222665		f1	pct	1639	1639	data/kbqa/jun24/webqsp/Pangu/QuAD-qd/linked.jsonl.gz	0	derived_match
+2024-06	8	4	webqsp/Pangu/QuAD/linked	KBQA F1 %	71.8	71.8388199967		f1	pct	1639	1639	data/kbqa/jun24/webqsp/Pangu/QuAD/linked.jsonl.gz	0	derived_match
+2024-06	8	4	webqsp/QuAD	ATED	0.165	0.164531919008		ted	mean	1000	1000	data/automatic/jun24/webqsp/QuAD.jsonl.gz	0	row_match
+2024-06	8	4	webqsp/QuAD	Suite F1 %	83.1	83.0771139983		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/QuAD.jsonl.gz	0	row_match
+2024-06	8	4	webqsp/QuAD-qd	ATED	0.157	0.157058953835		ted	mean	1000	1000	data/automatic/jun24/webqsp/QuAD-qd.jsonl.gz	0	row_match
+2024-06	8	4	webqsp/QuAD-qd	Suite F1 %	83.3	83.2975910128		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/QuAD-qd.jsonl.gz	0	row_match
+2024-06	8	text	cwq/LSQ-A	answer F1=1 %	88.5	88.5		answer_f1	perfect_pct	1000	1000	data/automatic/jun24/cwq/LSQ-A.jsonl.gz	141	row_match
+2024-06	8	text	cwq/LSQ-A	shared MID %	0.2	0.225988700565		shared_mid	pct	885	885	data/automatic/jun24/cwq/LSQ-A.jsonl.gz	141	inferred_match
+2024-12	7	1	ReQuMA/Default	AATQ s	112.1	112.134715026		seconds	time_mean	193	193	data/manual/times.tsv		time_total_match
+2024-12	7	1	ReQuMA/QuAD	Suite F1 %	33.6	33.5610237885		suite_f1	pct	200	200	data/manual/QuAD.jsonl.gz	0	row_match
+2024-12	7	1	ReQuMA/QuAD	AATQ s	71.2	71.9698492462		seconds	time_mean	199	199	data/manual/times.tsv		mismatch
+2024-12	7	1	ReQuMA/QuAD+g	Suite F1 %	53.5	53.4976614323		suite_f1	pct	200	200	data/manual/QuAD_gold.jsonl.gz	0	row_match
+2024-12	7	1	ReQuMA/QuAD+g	AATQ s	52.2	52.216080402		seconds	time_mean	199	199	data/manual/times.tsv		time_total_match
+2024-12	7	1	ReQuMA/QueryAgent	Suite F1 %	16.8	16.7974364992		suite_f1	pct	200	200	data/manual/QueryAgent.jsonl.gz	0	row_match
+2024-12	7	1	ReQuMA/QueryAgent	AATQ s	92.1	92.1391752577		seconds	time_mean	194	194	data/manual/times.tsv		time_total_match
+2024-12	7	1	ReQuMA/QueryAgent+g	Suite F1 %	36.6	36.6146504527		suite_f1	pct	200	200	data/manual/QueryAgent_gold.jsonl.gz	0	row_match
+2024-12	7	1	ReQuMA/QueryAgent+g	AATQ s	75.8	75.758974359		seconds	time_mean	195	195	data/manual/times.tsv		time_total_match
+2024-12	7	2	cwq/GMT-KBQA/QuAD	KBQA F1 %	49.6	49.250103124	49.581031240361604	f1	success_sum_pct	3531	3531	data/kbqa/shared/cwq/GMT-KBQA/QuAD.jsonl.gz	0	mismatch
+2024-12	7	2	cwq/GMT-KBQA/QuAD+g	KBQA F1 %	61.4	61.4125761366	61.4125761366482	f1	success_sum_pct	3531	3531	data/kbqa/shared/cwq/GMT-KBQA/QuAD_gold.jsonl.gz	0	row_match
+2024-12	7	2	grailqa/Pangu/QuAD	KBQA F1 %	69.5	70.9435349284		f1	pct	6763	6763	data/kbqa/shared/grailqa/Pangu/QuAD.jsonl.gz	0	missing_run
+2024-12	7	2	grailqa/Pangu/QuAD+g	KBQA F1 %	72.6	72.579883902		f1	pct	6763	6763	data/kbqa/shared/grailqa/Pangu/QuAD_gold.jsonl.gz	0	derived_match
+2024-12	7	2	webqsp/Pangu/QuAD	KBQA F1 %	74.1	74.0905037413		precision	harmonic_pct	1639	1639	data/kbqa/shared/webqsp/Pangu/QuAD.jsonl.gz	0	derived_match
+2024-12	7	2	webqsp/Pangu/QuAD+g	KBQA F1 %	75.5	75.4766141592		precision	harmonic_pct	1639	1639	data/kbqa/shared/webqsp/Pangu/QuAD_gold.jsonl.gz	0	derived_match
+2024-12	8	3	cwq/LSQ-A	Suite F1 %	6.4	6.37373639889		suite_f1	pct	1000	1000	data/automatic/jun24/cwq/LSQ-A.jsonl.gz	141	cross_draft_match
+2024-12	8	3	cwq/QGG+	Suite F1 %	34.0	34.0209980012		suite_f1	pct	1000	1000	data/automatic/jun24/cwq/QGG.jsonl.gz	0	cross_draft_match
+2024-12	8	3	cwq/QGG-A	Suite F1 %	24.4	24.3977487161		suite_f1	pct	1000	1000	data/automatic/jun24/cwq/QGG-A.jsonl.gz	0	cross_draft_match
+2024-12	8	3	cwq/QuAD	Suite F1 %	48.3	48.321787314		suite_f1	pct	1000	1000	data/automatic/dec24/cwq/QuAD.jsonl.gz	0	row_match
+2024-12	8	3	cwq/QuAD+g	Suite F1 %	68.9	68.8721730101		suite_f1	pct	1000	1000	data/automatic/dec24/cwq/QuAD_gold.jsonl.gz	0	row_match
+2024-12	8	3	cwq/QueryAgent	Suite F1 %	20.6	20.556527356		suite_f1	pct	1000	1000	data/automatic/dec24/cwq/QueryAgent.jsonl.gz	0	row_match
+2024-12	8	3	grailqa/KB-BINDER	Suite F1 %	44.0	44.039537779		suite_f1	pct	1000	1000	data/automatic/jun24/grailqa/KB-BINDER.jsonl.gz	0	cross_draft_match
+2024-12	8	3	grailqa/LSQ-A	Suite F1 %	16.0	16.0242536852		suite_f1	pct	1000	1000	data/automatic/jun24/grailqa/LSQ-A.jsonl.gz	103	cross_draft_match
+2024-12	8	3	grailqa/QuAD	Suite F1 %	57.5	57.5239671874		suite_f1	pct	1000	1000	data/automatic/dec24/grailqa/QuAD.jsonl.gz	0	row_match
+2024-12	8	3	grailqa/QuAD+g	Suite F1 %	77.5	77.4780931492		suite_f1	pct	1000	1000	data/automatic/dec24/grailqa/QuAD_gold.jsonl.gz	0	row_match
+2024-12	8	3	grailqa/QueryAgent	Suite F1 %	53.7	53.6679690427		suite_f1	pct	999	1000	data/automatic/jun24/grailqa/QueryAgent.jsonl.gz	0	cross_draft_match
+2024-12	8	3	webqsp/KB-BINDER	Suite F1 %	36.8	36.8294363317		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/KB-BINDER.jsonl.gz	0	cross_draft_match
+2024-12	8	3	webqsp/LSQ-A	Suite F1 %	25.5	25.5368607006		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/LSQ-A.jsonl.gz	91	cross_draft_match
+2024-12	8	3	webqsp/QGG+	Suite F1 %	71.1	71.0983523662		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/QGG.jsonl.gz	0	cross_draft_match
+2024-12	8	3	webqsp/QGG-A	Suite F1 %	76.4	76.4409661053		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/QGG-A.jsonl.gz	0	cross_draft_match
+2024-12	8	3	webqsp/QuAD	Suite F1 %	73.5	73.5226184085		suite_f1	pct	1000	1000	data/automatic/dec24/webqsp/QuAD.jsonl.gz	0	row_match
+2024-12	8	3	webqsp/QuAD+g	Suite F1 %	85.8	85.7607189229		suite_f1	pct	1000	1000	data/automatic/dec24/webqsp/QuAD_gold.jsonl.gz	0	row_match
+2024-12	8	3	webqsp/QueryAgent	Suite F1 %	66.7	66.6890322319		suite_f1	pct	1000	1000	data/automatic/jun24/webqsp/QueryAgent.jsonl.gz	0	cross_draft_match
+2025-02	6	1	ReQuMA/Default	A.ATQ s	112.1	112.134715026		seconds	time_mean	193	193	data/manual/times.tsv		time_total_match
+2025-02	6	1	ReQuMA/QuAD	A.TSS	0.336	0.335610237885		suite_f1	mean	200	200	data/manual/QuAD.jsonl.gz	0	earlier_metric_match
+2025-02	6	1	ReQuMA/QuAD	A.TED	0.602	0.601653601873		ted	mean	200	200	data/manual/QuAD.jsonl.gz	0	row_match
+2025-02	6	1	ReQuMA/QuAD	A.ATQ s	71.2	71.9698492462		seconds	time_mean	199	199	data/manual/times.tsv		mismatch
+2025-02	6	1	ReQuMA/QuAD+g	A.TSS	0.535	0.534976614323		suite_f1	mean	200	200	data/manual/QuAD_gold.jsonl.gz	0	earlier_metric_match
+2025-02	6	1	ReQuMA/QuAD+g	A.TED	0.451	0.451196156149		ted	mean	200	200	data/manual/QuAD_gold.jsonl.gz	0	row_match
+2025-02	6	1	ReQuMA/QuAD+g	A.ATQ s	52.2	52.216080402		seconds	time_mean	199	199	data/manual/times.tsv		time_total_match
+2025-02	6	1	ReQuMA/QueryAgent	A.TSS	0.168	0.167974364992		suite_f1	mean	200	200	data/manual/QueryAgent.jsonl.gz	0	earlier_metric_match
+2025-02	6	1	ReQuMA/QueryAgent	A.TED	0.720	0.720087898557		ted	mean	200	200	data/manual/QueryAgent.jsonl.gz	0	row_match
+2025-02	6	1	ReQuMA/QueryAgent	A.ATQ s	92.1	92.1391752577		seconds	time_mean	194	194	data/manual/times.tsv		time_total_match
+2025-02	6	1	ReQuMA/QueryAgent+g	A.TSS	0.366	0.366146504527		suite_f1	mean	200	200	data/manual/QueryAgent_gold.jsonl.gz	0	earlier_metric_match
+2025-02	6	1	ReQuMA/QueryAgent+g	A.TED	0.533	0.532830553861		ted	mean	200	200	data/manual/QueryAgent_gold.jsonl.gz	0	row_match
+2025-02	6	1	ReQuMA/QueryAgent+g	A.ATQ s	75.8	75.758974359		seconds	time_mean	195	195	data/manual/times.tsv		time_total_match
+2025-02	8	2	cwq/LSQ-A	A.TSS	0.036	0.00369818168697	0.003698181686971507	tss	mean	1000	1000	data/automatic/feb25/cwq/LSQ-A.jsonl.gz	141	mismatch
+2025-02	8	2	cwq/QGG+	A.TSS	0.132	0.132454369083	0.13245436908306568	tss	mean	1000	1000	data/automatic/feb25/cwq/QGGplus.jsonl.gz	0	row_match
+2025-02	8	2	cwq/QGG-A	A.TSS	0.076	0.038025729739	0.07602572973903844	tss	mean	1000	1000	data/automatic/feb25/cwq/QGG-A.jsonl.gz	0	mismatch
+2025-02	8	2	cwq/QuAD	A.TSS	0.236	0.235844574142	0.23584457414244334	tss	mean	1000	1000	data/automatic/feb25/cwq/QuAD.jsonl.gz	0	row_match
+2025-02	8	2	cwq/QuAD+g	A.TSS	0.368	0.368041790391	0.36804179039094853	tss	mean	1000	1000	data/automatic/feb25/cwq/QuAD_gold.jsonl.gz	0	row_match
+2025-02	8	2	cwq/QueryAgent	A.TSS	0.106	0.0535167076957	0.1065167076957164	tss	mean	1000	1000	data/automatic/feb25/cwq/QueryAgent.jsonl.gz	0	mismatch
+2025-02	8	2	grailqa/KB-BINDER	A.TSS	0.429	0.429043914776	0.4290439147756521	tss	mean	1000	1000	data/automatic/feb25/grailqa/KB-BINDER.jsonl.gz	0	row_match
+2025-02	8	2	grailqa/LSQ-A	A.TSS	0.160	0.160014372128	0.16001437212789876	tss	mean	1000	1000	data/automatic/feb25/grailqa/LSQ-A.jsonl.gz	103	row_match
+2025-02	8	2	grailqa/QuAD	A.TSS	0.548	0.547506948804	0.5475069488043858	tss	mean	1000	1000	data/automatic/feb25/grailqa/QuAD.jsonl.gz	0	row_match
+2025-02	8	2	grailqa/QuAD+g	A.TSS	0.710	0.710334323466	0.7103343234663827	tss	mean	1000	1000	data/automatic/feb25/grailqa/QuAD_gold.jsonl.gz	0	row_match
+2025-02	8	2	grailqa/QueryAgent	A.TSS	0.527	0.526581381827	0.5265813818266207	tss	mean	999	999	data/automatic/feb25/grailqa/QueryAgent.jsonl.gz	0	row_match
+2025-02	8	2	webqsp/KB-BINDER	A.TSS	0.301	0.300737272128	0.30073727212836343	tss	mean	1000	1000	data/automatic/feb25/webqsp/KB-BINDER.jsonl.gz	0	row_match
+2025-02	8	2	webqsp/LSQ-A	A.TSS	0.202	0.202272868119	0.2022728681185731	tss	mean	1000	1000	data/automatic/feb25/webqsp/LSQ-A.jsonl.gz	91	row_match
+2025-02	8	2	webqsp/QGG+	A.TSS	0.602	0.601864782437	0.6018647824371406	tss	mean	1000	1000	data/automatic/feb25/webqsp/QGGplus.jsonl.gz	0	row_match
+2025-02	8	2	webqsp/QGG-A	A.TSS	0.665	0.665794518707	0.665394518706883	tss	mean	1000	1000	data/automatic/feb25/webqsp/QGG-A.jsonl.gz	0	mismatch
+2025-02	8	2	webqsp/QuAD	A.TSS	0.554	0.553518716117	0.5535187161165973	tss	mean	1000	1000	data/automatic/feb25/webqsp/QuAD.jsonl.gz	0	row_match
+2025-02	8	2	webqsp/QuAD+g	A.TSS	0.669	0.669144918544	0.669144918544091	tss	mean	1000	1000	data/automatic/feb25/webqsp/QuAD_gold.jsonl.gz	0	row_match
+2025-02	8	2	webqsp/QueryAgent	A.TSS	0.551	0.550542823268	0.5505428232684032	tss	mean	1000	1000	data/automatic/feb25/webqsp/QueryAgent.jsonl.gz	0	row_match
+2025-02	8	3	cwq/GMT-KBQA/QuAD	KBQA F1 %	49.6	49.250103124	49.581031240361604	f1	success_sum_pct	3531	3531	data/kbqa/shared/cwq/GMT-KBQA/QuAD.jsonl.gz	0	mismatch
+2025-02	8	3	cwq/GMT-KBQA/QuAD+g	KBQA F1 %	61.4	61.4125761366	61.4125761366482	f1	success_sum_pct	3531	3531	data/kbqa/shared/cwq/GMT-KBQA/QuAD_gold.jsonl.gz	0	row_match
+2025-02	8	3	grailqa/Pangu/QuAD	KBQA F1 %	70.9	70.9435349284		f1	pct	6763	6763	data/kbqa/shared/grailqa/Pangu/QuAD.jsonl.gz	0	derived_match
+2025-02	8	3	grailqa/Pangu/QuAD+g	KBQA F1 %	72.6	72.579883902		f1	pct	6763	6763	data/kbqa/shared/grailqa/Pangu/QuAD_gold.jsonl.gz	0	derived_match
+2025-02	8	3	webqsp/Pangu/QuAD	KBQA F1 %	74.1	74.0905037413		precision	harmonic_pct	1639	1639	data/kbqa/shared/webqsp/Pangu/QuAD.jsonl.gz	0	derived_match
+2025-02	8	3	webqsp/Pangu/QuAD+g	KBQA F1 %	75.5	75.4766141592		precision	harmonic_pct	1639	1639	data/kbqa/shared/webqsp/Pangu/QuAD_gold.jsonl.gz	0	derived_match
+2025-02	13	4	cwq/GMT-KBQA/QuAD	KBQA F1 %	49.6	49.250103124	49.581031240361604	f1	success_sum_pct	3531	3531	data/kbqa/shared/cwq/GMT-KBQA/QuAD.jsonl.gz	0	mismatch
+2025-02	13	4	cwq/GMT-KBQA/QuAD+g	KBQA F1 %	61.4	61.4125761366	61.4125761366482	f1	success_sum_pct	3531	3531	data/kbqa/shared/cwq/GMT-KBQA/QuAD_gold.jsonl.gz	0	row_match
+2025-02	13	4	grailqa/Pangu/QuAD	KBQA F1 %	69.5	70.9435349284		f1	pct	6763	6763	data/kbqa/shared/grailqa/Pangu/QuAD.jsonl.gz	0	missing_run
+2025-02	13	4	grailqa/Pangu/QuAD+g	KBQA F1 %	72.6	72.579883902		f1	pct	6763	6763	data/kbqa/shared/grailqa/Pangu/QuAD_gold.jsonl.gz	0	derived_match
+2025-02	13	4	webqsp/Pangu/QuAD	KBQA F1 %	74.1	74.0905037413		precision	harmonic_pct	1639	1639	data/kbqa/shared/webqsp/Pangu/QuAD.jsonl.gz	0	derived_match
+2025-02	13	4	webqsp/Pangu/QuAD+g	KBQA F1 %	75.5	75.4766141592		precision	harmonic_pct	1639	1639	data/kbqa/shared/webqsp/Pangu/QuAD_gold.jsonl.gz	0	derived_match

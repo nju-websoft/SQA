@@ -2,6 +2,9 @@
 
 本仓库是 ESWC 2026 论文 **"SQA: SPARQL Query Annotating with Question-Answer Pairs"** 的代码实现。
 
+> **[ESWC 表 1–4 和图 3–4 勘误](corrections/README.md)** · [复核结果表和运行命令](corrections/RESULTS.md) · [逐项结果对照](corrections/conference_crosswalk.tsv) · [历史稿件与预测](history/README.md)
+>
+> 表 1 的四个 A.TSS 分数来自早期的 Test Suite F1 评测。勘误说明了指标、受影响的结果以及 2026 年 6 月公开版本中单独开展的评测。
 
 由于该项目代码比较复杂而且时间跨度较长，目前仍在进一步整理过程中。如果发现问题，欢迎留言。
 
@@ -257,7 +260,7 @@ python scripts/experiment_runner.py all search --size 100
 | Method 1 (Paper) | 全量 KB 扰动，单次查询，确定性 | Freebase (CWQ/GrailQA/WebQSP) |
 | Method 3 (Precomputed) | 预生成 test suite + 采样 + F1 | Wikidata (ReQUMA) |
 
-> 本质上 Method 3 是理论版本（Method 1）的随机采样近似：用一个查询的可能扰动空间代表两个查询的完整扰动空间。由于查询返回的数据量级较小，效率可控。虽然引入 F1 分数，但 F1 与 Jaccard 相似度思想一致，不影响趋势。
+> Method 3 从金标查询生成的测试用例中采样，计算答案集合 F1 的均值。Method 1 使用两条查询的共有项，计算 Jaccard 相似度的均值。两种方法的得分和排序都可能不同。[历史人工标注实验](corrections/README.md)采用了早期的 Suite F1 评测方式。
 
 > Wikidata 数据量大，Method 1 单题 ~10s 且对端点压力大，建议优先用 Method 3。
 
@@ -317,13 +320,15 @@ logical_form/    → core/
 
 ## Technical Features & Correction
 
-### 1. TED 实现的修正（重要更新）
+[ESWC 勘误](corrections/README.md)列出了论文原值、历史记录和对方法比较的影响。以下表格汇总 2026 年 6 月公开版本的评测结果。
 
-论文发表后，我们检查了 TED 的实现并修复了若干 bug。
+表 4 的评测样本分别从 [CWQ 测试集、GrailQA 开发集和 WebQSP 测试集](corrections/PROVENANCE.md#evaluation-splits-in-table-4)各抽取 1,000 道题。
 
-**典型问题示例**（Freebase）：QuAD 会生成 `FILTER NOT EXISTS {?cvt ns:name ?name}`，通过名字的不存在性来约束 CVT 节点。理论上这不影响语义——Freebase 的 property schema 已保证 CVT 节点不应有 name。但这会**单向惩罚 QuAD**，导致其 TED 偏大。
+### 1. Freebase TED
 
-**修正后的 Table 4 TED 数据**：
+[评分器](src/metrics/minimum_TED.py#L42-L62)在比较语法树前，从预测查询中移除符合模式的 `FILTER NOT EXISTS { ?cvt ns:type.object.name ?name . }` 子句。QuAD 会对部分复合值类型（CVT）节点添加这个检查，可能增加树编辑距离。
+
+**表 4 对应的 TED 存档结果**
 
 | Methods | CWQ TED | GrailQA TED | WebQSP TED |
 |---------|:-------:|:-----------:|:----------:|
@@ -335,30 +340,15 @@ logical_form/    → core/
 | QuAD | 0.451 | 0.375 | 0.220 |
 | QuAD$_{+g}$ | **0.355** | **0.188** | **0.135** |
 
-> ⚠️ 修正后的结果对 QuAD 更为有利。这种对具体特例判断的敏感性进一步说明了 TED 实现的不稳定性。
+在 CWQ 上，QuAD 的 TED 从表 4 的 0.543 降至 0.451，由落后于 QueryAgent 变为领先。固定 6 月的预测，[移除名称检查](corrections/ted_filter.tsv)使 QuAD 的 TED 从 0.552 降至 0.451。两次对照中，QuAD 都领先 QueryAgent。LSQ-A 的三处差异见[离线核验](corrections/PROVENANCE.md#offline-checks)。
 
----
+### 2. TSS 实现与评测
 
-### 2. TSS 实现的细节与修正
+#### 2.1 Freebase TSS（Method 1）
 
-#### 2.1 Freebase TSS（Method 1，理论版本）
+[Method 1](src/metrics/minimum_TSS.py#L352) 对两条查询的共有项进行扰动，并对 Jaccard 相似度取平均。2026 年 6 月评测时，Virtuoso 使用 `MaxReturnRows=200000`。[公开代码](src/metrics/minimum_TSS.py#L188-L194)对未设上限的扰动查询添加 `LIMIT 200000`。查询结果发生截断时，调整行数上限可能改变 TSS。我们当时未保存表 4 原始实验对应的具体 Virtuoso 配置。
 
-- **原理**：严格遵循论文理论描述，取 KG 上**全部**的可能扰动
-- **用于**：实验 5.3（Freebase 上的方法评估，Table 4）
-- **关键参数**：`MaxReturnRows`
-
-**修正说明**：
-
-原始论文数据中 TSS 基于**不设置** MaxReturnRows 的结果计算。但在重新配置 Virtuoso 后，MaxReturnRows 被设置为 50K。
-
-在实际使用场景下，`MaxReturnRows` 是一个重要参数：
-- **太小** → 随机扰动集合重合概率低，误差大
-- **太大** → 耗时长且易超时
-- **建议**：在保证效率可控的情况下尽可能增大
-
-将 `MaxReturnRows` 设置为 **200K** 后重跑实验，得到如下修正结果：
-
-**TSS 对比（Old vs New）**：
+**表 4 的 TSS 对照** · Old 为 ESWC 论文原值，New 为 6 月公开存档值。
 
 | Method | CWQ Old | CWQ New | GrailQA Old | GrailQA New | WebQSP Old | WebQSP New |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -370,7 +360,7 @@ logical_form/    → core/
 | QuAD | 0.236 | 0.270 | 0.548 | 0.550 | 0.554 | 0.630 |
 | QuAD$_{+g}$ | 0.368 | 0.423 | 0.710 | 0.715 | 0.669 | 0.747 |
 
-> 修正结果上 QuAD 的优势更加明显。
+在这批存档中，QuAD+g 在三个数据集上均居首位。默认 QuAD 在 CWQ 和 GrailQA 上领先所列基线，在 WebQSP 上低于 QGG-A。
 
 **平均 TSS 计算耗时（MaxReturnRows=200K，秒/题）**：
 
@@ -401,13 +391,7 @@ logical_form/    → core/
 
 #### 2.2 Wikidata TSS（Method 3，实用版本）
 
-对于 Wikidata 这种量级的 KG，全量扰动（Method 1）在效率上不可行。Method 3 采用预计算 test suite + 随机采样的策略：
-
-1. 在 golden query 上预生成 test suite examples（一次生成，可复用）
-2. 将 test suite 应用于 simulated query，计算 F1 分数
-3. 取多次采样的平均值作为 TSS
-
-> 这是理论版本的随机采样近似。由于查询返回数据量较小，效率可控。
+[Method 3](src/metrics/minimum_TSS.py#L622) 从金标查询预生成的可复用测试用例中采样，再对答案集合 F1 取平均。与历史 Suite F1 的关系见[人工标注实验勘误](corrections/README.md)。
 
 ---
 
