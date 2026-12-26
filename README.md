@@ -2,6 +2,10 @@
 
 This repository contains the code implementation for the ESWC 2026 paper **"SQA: SPARQL Query Annotating with Question-Answer Pairs"**.
 
+> **[Corrections to ESWC Tables 1–4 and Figures 3–4](corrections/README.md)** · [Verified tables and commands](corrections/RESULTS.md) · [Results by method](corrections/conference_crosswalk.tsv) · [Historical drafts and predictions](history/README.md)
+>
+> The four A.TSS scores in Table 1 come from an earlier Test Suite F1 evaluation. We explain the metric, the affected results and the separate evaluations in the June 2026 release.
+
 > **Note**: Due to the complexity and long development timeline of this project, the code is still under active reorganization. If you encounter issues, please open a GitHub issue.
 
 You may download the data folder in Google Drive：https://drive.google.com/file/d/1xnF1W7q05sglsWl6ddvBbBJyJgso4Cyg/view?usp=drive_link.
@@ -254,7 +258,7 @@ python scripts/experiment_runner.py all search --size 100
 | Method 1 (Paper) | All-at-once KB perturbation, single query, deterministic | Freebase (CWQ/GrailQA/WebQSP) |
 | Method 3 (Precomputed) | Pre-generated test suite + sampling + F1 | Wikidata (ReQUMA) |
 
-> In essence, Method 3 is a random-sampling approximation of the theoretical version (Method 1): it uses one query's perturbation space to represent the full perturbation spaces of both queries. Since the returned data volume is small, efficiency is manageable. Although F1 is introduced, it is conceptually consistent with Jaccard similarity and does not affect overall trends.
+> Method 3 samples test cases from the reference query and averages answer-set F1. Method 1 uses items shared by both queries and averages Jaccard similarities. Scores and rankings can differ. The [historical manual study](corrections/README.md) used an earlier Suite F1 procedure.
 
 > Wikidata is much larger in scale; Method 1 takes ~10s per query and places heavy load on the endpoint. We recommend using Method 3 for Wikidata.
 
@@ -317,13 +321,15 @@ logical_form/    → core/
 
 ## Technical Features & Correction
 
-### 1. TED Implementation Correction (Important Update)
+See the [ESWC corrections](corrections/README.md) for the published values, the historical records and the effects on method comparisons. The tables below summarize the June 2026 evaluation.
 
-After publication, we reviewed the TED implementation and fixed several bugs.
+For Table 4, we sampled 1,000 questions per dataset from [CWQ test, GrailQA dev and WebQSP test](corrections/PROVENANCE.md#evaluation-splits-in-table-4).
 
-**Typical issue** (Freebase): QuAD generates `FILTER NOT EXISTS {?cvt ns:name ?name}` to constrain CVT nodes via the absence of a name. This is semantically harmless — Freebase's property schema guarantees CVT nodes do not have names. However, this **unfairly penalizes QuAD** with inflated TED scores.
+### 1. Freebase TED
 
-**Corrected Table 4 TED results**:
+The [scorer](src/metrics/minimum_TED.py#L42-L62) removes matching `FILTER NOT EXISTS { ?cvt ns:type.object.name ?name . }` clauses from predicted queries before tree comparison. QuAD can add this check for compound value type (CVT) nodes. Its presence can increase the tree edit distance.
+
+**Archived TED results for Table 4**
 
 | Methods | CWQ TED | GrailQA TED | WebQSP TED |
 |---------|:-------:|:-----------:|:----------:|
@@ -335,30 +341,15 @@ After publication, we reviewed the TED implementation and fixed several bugs.
 | QuAD | 0.451 | 0.375 | 0.220 |
 | QuAD$_{+g}$ | **0.355** | **0.188** | **0.135** |
 
-> ⚠️ The corrected results are more favorable to QuAD. This sensitivity to specific edge cases further illustrates the inherent instability of TED implementations.
+On CWQ, QuAD improved from 0.543 in Table 4 to 0.451, moving ahead of QueryAgent. With the June predictions held fixed, [removing the name check](corrections/ted_filter.tsv) lowered QuAD’s TED from 0.552 to 0.451. QuAD led QueryAgent in both runs. See the [offline checks](corrections/PROVENANCE.md#offline-checks) for the three LSQ-A discrepancies.
 
----
+### 2. TSS implementation and evaluation
 
-### 2. TSS Implementation Details & Corrections
+#### 2.1 Freebase TSS (Method 1)
 
-#### 2.1 Freebase TSS (Method 1, Theoretical Version)
+[Method 1](src/metrics/minimum_TSS.py#L352) perturbs items shared by the two queries and averages Jaccard similarities. The June 2026 evaluation used Virtuoso's `MaxReturnRows=200000`. The [code](src/metrics/minimum_TSS.py#L188-L194) adds `LIMIT 200000` to perturbation queries without a limit. Changing this cap can change TSS when results are truncated. We did not save the Virtuoso settings for the original Table 4 runs.
 
-- **Principle**: Strictly follows the paper's theoretical description — takes **all** possible perturbations from the KG
-- **Used in**: Experiment 5.3 (method evaluation on Freebase, Table 4)
-- **Key parameter**: `MaxReturnRows`
-
-**Correction notes**:
-
-The original paper's TSS results were computed **without** setting MaxReturnRows. After reconfiguring Virtuoso, MaxReturnRows was set to 50K.
-
-In practice, `MaxReturnRows` is an important parameter:
-- **Too small** → low overlap probability for random perturbation sets, high variance
-- **Too large** → long execution time, risk of timeouts
-- **Recommendation**: maximize it while keeping efficiency manageable
-
-After setting `MaxReturnRows` to **200K** and re-running experiments, the corrected results are:
-
-**TSS Comparison (Old vs New)**:
+**Table 4 TSS** · Old denotes ESWC and New denotes the June archive.
 
 | Method | CWQ Old | CWQ New | GrailQA Old | GrailQA New | WebQSP Old | WebQSP New |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -370,7 +361,7 @@ After setting `MaxReturnRows` to **200K** and re-running experiments, the correc
 | QuAD | 0.236 | 0.270 | 0.548 | 0.550 | 0.554 | 0.630 |
 | QuAD$_{+g}$ | 0.368 | 0.423 | 0.710 | 0.715 | 0.669 | 0.747 |
 
-> QuAD's advantage is more pronounced in the corrected results.
+QuAD+g ranks first on all three datasets in this archive. Default QuAD leads the baselines on CWQ and GrailQA and trails QGG-A on WebQSP.
 
 **Average TSS computation time (MaxReturnRows=200K, seconds/query)**:
 
@@ -401,13 +392,7 @@ This repository defaults to the **ODBC** backend (configurable in `src/core/comm
 
 #### 2.2 Wikidata TSS (Method 3, Practical Version)
 
-For Wikidata-scale KGs, all-at-once perturbation (Method 1) is infeasible. Method 3 uses a precomputed test suite with random sampling:
-
-1. Pre-generate test suite examples on the golden query (one-time, reusable)
-2. Apply the test suite to the simulated query and compute F1 scores
-3. Average over multiple sampling rounds as the TSS
-
-> This is a random-sampling approximation of the theoretical version. Since query result sizes are small, efficiency is manageable.
+[Method 3](src/metrics/minimum_TSS.py#L622) samples reusable test cases generated from the reference query and averages answer-set F1. See the [manual study correction](corrections/README.md) for the relationship to historical Suite F1.
 
 **Wikidata Method 1 compatibility**:
 - Code supports Wikidata Method 1, but note the performance implications of large-scale data

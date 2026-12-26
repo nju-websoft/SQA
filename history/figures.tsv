@@ -1,0 +1,4 @@
+version	page	figure	n	status	files
+2024-12	7	5	980	closest_sample_only	data/manual/scatter.tsv
+2025-02	7	4	313	two_label_versions	data/manual/labels.tsv data/manual/thresholds.tsv
+2025-02	7	5	645	closest_sample_only	data/manual/scatter.tsv
